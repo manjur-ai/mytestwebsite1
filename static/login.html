@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<title>Log in · sum website</title>
+		<link rel="icon" type="image/png" href="/static/favicon.png" />
+		<link rel="preconnect" href="https://fonts.googleapis.com" />
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+		<link
+			href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+			rel="stylesheet"
+		/>
+		<link rel="stylesheet" href="/static/styles.css" />
+	</head>
+	<body>
+		<div class="shell">
+			<header class="topbar">
+				<a class="brand" href="/">
+					<img src="/static/logo.png" alt="Website logo" />
+					<span>sum website</span>
+				</a>
+				<nav class="nav">
+					<a class="btn btn-ghost btn-sm" href="/">Home</a>
+					<a class="btn btn-primary btn-sm" href="/signup">Sign up</a>
+				</nav>
+			</header>
+
+			<main class="auth-wrap">
+				<section class="card auth-card">
+					<div class="auth-head">
+						<h1>Welcome back</h1>
+						<p>Log in to your account.</p>
+					</div>
+
+					<div id="alert" class="alert"></div>
+
+					<div id="welcome" class="alert success"></div>
+
+					<form id="login-form" novalidate>
+						<div class="field">
+							<label for="email">Email</label>
+							<input
+								id="email"
+								name="email"
+								type="email"
+								placeholder="you@example.com"
+								autocomplete="email"
+								required
+							/>
+						</div>
+						<div class="field">
+							<label for="password">Password</label>
+							<input
+								id="password"
+								name="password"
+								type="password"
+								placeholder="Your password"
+								autocomplete="current-password"
+								required
+							/>
+						</div>
+						<button class="btn btn-primary btn-block" type="submit" id="submit-btn">
+							Log in
+						</button>
+					</form>
+
+					<p class="form-foot">
+						New here? <a href="/signup">Create an account</a>
+					</p>
+				</section>
+			</main>
+		</div>
+
+		<script>
+			const form = document.getElementById("login-form");
+			const alertBox = document.getElementById("alert");
+			const welcomeBox = document.getElementById("welcome");
+			const submitBtn = document.getElementById("submit-btn");
+
+			function showAlert(message, type) {
+				alertBox.textContent = message;
+				alertBox.className = `alert show ${type}`;
+			}
+
+			form.addEventListener("submit", async (event) => {
+				event.preventDefault();
+				submitBtn.disabled = true;
+				submitBtn.textContent = "Logging in…";
+
+				const payload = {
+					email: document.getElementById("email").value,
+					password: document.getElementById("password").value,
+				};
+
+				try {
+					const res = await fetch("/api/login", {
+						method: "POST",
+						headers: { "Content-Type": "application/json" },
+						body: JSON.stringify(payload),
+					});
+					const data = await res.json();
+
+					if (!res.ok) {
+						showAlert(data.detail || "Something went wrong.", "error");
+					} else {
+						alertBox.className = "alert";
+						welcomeBox.textContent = `✓ ${data.message}`;
+						welcomeBox.className = "alert success show";
+						form.reset();
+					}
+				} catch {
+					showAlert("Could not reach the server. Please try again.", "error");
+				} finally {
+					submitBtn.disabled = false;
+					submitBtn.textContent = "Log in";
+				}
+			});
+		</script>
+	</body>
+</html>
