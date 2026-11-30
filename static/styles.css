@@ -233,6 +233,35 @@ a:hover {
 	object-fit: cover;
 }
 
+/* ----------------------------------------------------------- coming soon */
+.coming-card {
+	text-align: center;
+	width: min(640px, 100%);
+	padding: clamp(36px, 7vw, 76px) clamp(24px, 5vw, 56px);
+}
+
+.coming-card h1 {
+	margin: 18px 0 16px;
+	font-size: clamp(2.2rem, 6vw, 3.6rem);
+	line-height: 1.05;
+	background: linear-gradient(120deg, #ffffff 20%, #b9c4ff 60%, #7ef0ff 100%);
+	-webkit-background-clip: text;
+	background-clip: text;
+	color: transparent;
+}
+
+.coming-card p {
+	margin: 0 auto 28px;
+	max-width: 46ch;
+	color: var(--muted);
+	font-size: clamp(1rem, 2.2vw, 1.12rem);
+	line-height: 1.65;
+}
+
+.coming-card .hero-actions {
+	justify-content: center;
+}
+
 /* --------------------------------------------------------------- feature */
 .features {
 	display: grid;
